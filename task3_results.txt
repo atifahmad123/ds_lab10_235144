@@ -1,0 +1,27 @@
+Dataset rows: 4521
+Train/validation/test rows: 2712 / 904 / 905
+
+Validation F1-scores (training on 60%, validating on 20%):
+KNN (n_neighbors=3): 0.126
+KNN (n_neighbors=5): 0.132
+KNN (n_neighbors=9): 0.118
+Decision Tree (max_depth=3): 0.053
+Decision Tree (max_depth=5): 0.068
+Decision Tree (max_depth=8): 0.230
+
+Chosen classifier: Decision Tree
+Selected setting: max_depth=8 (validation F1 = 0.230)
+
+Final test results for Decision Tree (max_depth=8)
+Confusion matrix (rows = actual, columns = predicted; order: no, yes):
+[[777  24]
+ [ 91  13]]
+Precision: 0.351
+Recall: 0.125
+F1-score: 0.184
+ROC-AUC: 0.550
+
+Conclusion:
+The chosen model produced 91 false negatives, so it missed 91 of the 104 clients who really subscribed (recall = 0.125).
+Because recall is low, the bank would fail to contact most interested customers, and each false negative is a lost deposit.
+Raising recall (for example by lowering the decision threshold) would find more subscribers but would add false positives, so the bank must balance both.
